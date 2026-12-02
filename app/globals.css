@@ -3496,6 +3496,61 @@ textarea.rb-input {
   margin-right: 6px;
 }
 
+.rb-history {
+  position: relative;
+}
+
+.rb-history__trigger {
+  pointer-events: auto;
+  user-select: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.rb-history__trigger:focus-visible {
+  outline: 1px solid var(--accent, #6ea8fe);
+  outline-offset: 1px;
+}
+
+.rb-history__popover {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 30;
+  min-width: 230px;
+  max-width: 300px;
+  border: 1px solid var(--border-soft);
+  border-radius: 7px;
+  background: var(--bg-panel);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+  padding: 8px 10px;
+  pointer-events: auto;
+  backdrop-filter: blur(12px);
+}
+
+.rb-history__list {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rb-history__row {
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rb-history__more {
+  margin: 6px 0 0;
+  color: var(--text-4);
+  font-size: 9.5px;
+}
+
 .rb-sync-control {
   --sync-color: var(--text-3);
   display: grid;

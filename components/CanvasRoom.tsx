@@ -81,6 +81,7 @@ import {
 } from "@/lib/roomboardRealtime";
 import { getRealtimeSyncAnnouncement, getRealtimeSyncPresentation } from "@/lib/realtimeSyncPresentation";
 import { buildRoomboardSupportMailto } from "@/lib/support";
+import { RoomHistoryChip } from "@/components/room/RoomHistoryChip";
 import { RoomInspector } from "@/components/room/RoomInspector";
 import { RoomToolbar } from "@/components/room/RoomToolbar";
 import { RoomHeader } from "@/components/room/RoomHeader";
@@ -3146,7 +3147,7 @@ export function CanvasRoom({ roomId, roomName }: CanvasRoomProps) {
       />
 
       <div className="rb-canvas-meta">
-        <div className="rb-coords" aria-hidden="true">
+        <div className="rb-coords">
           <div className="rb-coords__chip">
             <span className="rb-coords__label">objects</span>
             {visibleItems.length}/{items.length}
@@ -3155,11 +3156,7 @@ export function CanvasRoom({ roomId, roomName }: CanvasRoomProps) {
             <span className="rb-coords__label">links</span>
             {visibleConnections.length}/{connections.length}
           </div>
-          {roomHistory.length > 0 && (
-            <div className="rb-coords__chip" title={`${roomHistory.length} committed revisions`}>
-              <span className="rb-coords__label">rev</span>v{roomHistory[roomHistory.length - 1].version}
-            </div>
-          )}
+          <RoomHistoryChip history={roomHistory} />
         </div>
         <div
           aria-describedby="room-sync-detail"
