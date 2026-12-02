@@ -3540,9 +3540,8 @@ textarea.rb-input {
 
 .rb-history__row {
   color: var(--text-3);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .rb-history__more {
